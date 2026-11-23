@@ -25,12 +25,12 @@ border_width_bottom = 1
 border_color = Color(0, 1, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjshm"]
-bg_color = Color(0, 0.39215687, 0.39215687, 1)
+bg_color = Color(0, 0.39215687, 0, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0, 1, 1, 1)
+border_color = Color(0, 1, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dot7"]
 bg_color = Color(0, 0.39215687, 0.39215687, 1)
@@ -56,6 +56,14 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi8im"]
+bg_color = Color(0, 0.39215687, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 1, 1, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6duvp"]
 bg_color = Color(0, 0.39215687, 0, 1)
 border_width_left = 1
@@ -63,6 +71,14 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1te7w"]
+bg_color = Color(0, 0.39215687, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 1, 1, 1)
 
 [node name="Control" type="Control" unique_id=337564462]
 layout_mode = 3
@@ -464,7 +480,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0.9490196, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -474,13 +490,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_3jcbl")
 text = "Start cr"
-
-[node name="controlcover" type="ColorRect" parent="MarginContainer3" unique_id=60759394]
-z_index = 1
-custom_minimum_size = Vector2(585, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-color = Color(0, 0, 1, 0.39215687)
 
 [node name="ColorRect2" type="ColorRect" parent="MarginContainer3" unique_id=1269383412]
 custom_minimum_size = Vector2(200, 0)
@@ -513,7 +522,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -521,6 +530,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 1"
@@ -531,7 +541,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -539,6 +549,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 2"
@@ -549,7 +560,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -557,6 +568,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 3"
@@ -567,7 +579,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -575,6 +587,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 4"
@@ -589,7 +602,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -597,6 +610,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 toggle_mode = true
 text = "Cat.
@@ -608,7 +622,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -616,6 +630,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 toggle_mode = true
 text = "Cat.
@@ -627,7 +642,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -635,6 +650,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 toggle_mode = true
 text = "Cat
@@ -646,7 +662,7 @@ layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
@@ -654,10 +670,20 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 toggle_mode = true
 text = "Cat.
 4"
+
+[node name="controlcover" type="ColorRect" parent="MarginContainer3" unique_id=60759394]
+z_index = 2
+z_as_relative = false
+custom_minimum_size = Vector2(585, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_force_pass_scroll_events = false
+color = Color(0, 0, 1, 0.39215687)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=878053236]
 stream = ExtResource("5_vi8im")
