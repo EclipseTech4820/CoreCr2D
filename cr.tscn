@@ -424,6 +424,7 @@ label_settings = SubResource("LabelSettings_nswqg")
 horizontal_alignment = 1
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=391276900]
+visible = false
 custom_minimum_size = Vector2(600, 300)
 custom_maximum_size = Vector2(600, 300)
 layout_mode = 1
@@ -531,6 +532,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_5f4kh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_nkuok")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_64syb")
+disabled = true
 text = "Scram cr"
 
 [node name="ColorRect2" type="ColorRect" parent="MarginContainer3" unique_id=1269383412]

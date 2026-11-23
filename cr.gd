@@ -164,6 +164,7 @@ func _startupcr() -> void:
 		buttonPressSound.play()
 		startupButton.disabled = true
 		await get_tree().create_timer(1.0).timeout
+		startupVideo.visible = true
 		startupVideo.play()
 		await startupVideo.finished
 		reactorOnline = true
@@ -178,10 +179,13 @@ func _startupcr() -> void:
 		faultText.text = "TURBINE"
 		faultText2.text = "UNSYNC"
 		injectorL1Button.disabled = true
+		scramButton.disabled = false
 
 func _scramcr() -> void:
 	if reactorOnline:
+		scramButton.disabled = true
 		buttonPressSound3.play()
+		reactorOnline = false
 		reactorImage.visible = false
 		laserImage.visible = false
 		controlCover.visible = true
@@ -199,5 +203,14 @@ func _scramcr() -> void:
 		reactorPresStatText.text = "Offline"
 		reactorStabStatText.text = "Offline"
 		reactorEnergyStatText.text = "Offline"
-		faultText.text = "Offline"
-		faultText2.text = "Offline"
+		faultText.text = "NONE"
+		faultText2.text = ""
+		reactorTempText.text = "???°C"
+		reactorPresText.text = "???PU"
+		reactorStabText.text = "???%"
+		reactorEnergyText.text = "???MWh"
+		startupButton.disabled = false
+		reactorTemp = 500
+		reactorPres = 10
+		reactorStab = 100
+		reactorEnergy = 0
