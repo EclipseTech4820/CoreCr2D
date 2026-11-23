@@ -1,8 +1,10 @@
 extends Control
 @onready var buttonPressSound: AudioStreamPlayer = get_node("AudioStreamPlayer")
 @onready var buttonPressSound2: AudioStreamPlayer = get_node("AudioStreamPlayer2")
+@onready var buttonPressSound3: AudioStreamPlayer = get_node("AudioStreamPlayer3")
 @onready var startupVideo: VideoStreamPlayer = get_node("VideoStreamPlayer")
 @onready var startupButton: Button = get_node("MarginContainer3/ColorRect/MarginContainer/VBoxContainer/StartButton")
+@onready var scramButton: Button = get_node("MarginContainer3/ColorRect/MarginContainer/VBoxContainer/ScramButton")
 @onready var reactorImage: TextureRect = get_node("Reactor")
 @onready var laserImage: TextureRect = get_node("Laser")
 @onready var controlCover: ColorRect = get_node("MarginContainer3/controlcover")
@@ -80,6 +82,7 @@ func _process(delta: float) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	startupButton.pressed.connect(_startupcr)
+	scramButton.pressed.connect(_scramcr)
 	injectorL1Button.pressed.connect(func():
 		buttonPressSound2.play()
 		injectionLvl = 1
@@ -168,7 +171,6 @@ func _startupcr() -> void:
 		reactorImage.visible = true
 		laserImage.visible = true
 		controlCover.visible = false
-		statusText.text = "Stable"
 		reactorTempStatText.text = "Stable"
 		reactorPresStatText.text = "Stable"
 		reactorStabStatText.text = "Optimal"
@@ -176,3 +178,26 @@ func _startupcr() -> void:
 		faultText.text = "TURBINE"
 		faultText2.text = "UNSYNC"
 		injectorL1Button.disabled = true
+
+func _scramcr() -> void:
+	if reactorOnline:
+		buttonPressSound3.play()
+		reactorImage.visible = false
+		laserImage.visible = false
+		controlCover.visible = true
+		injectorL1Button.disabled = false
+		injectorL2Button.disabled = false
+		injectorL3Button.disabled = false
+		injectorL4Button.disabled = false
+		injectionLvl = 1
+		catalyzer1Button.button_pressed = false
+		catalyzer2Button.button_pressed = false
+		catalyzer3Button.button_pressed = false
+		catalyzer4Button.button_pressed = false
+		catalyzersOn = 0
+		reactorTempStatText.text = "Offline"
+		reactorPresStatText.text = "Offline"
+		reactorStabStatText.text = "Offline"
+		reactorEnergyStatText.text = "Offline"
+		faultText.text = "Offline"
+		faultText2.text = "Offline"

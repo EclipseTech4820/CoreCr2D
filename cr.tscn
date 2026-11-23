@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bipnhscgiuqe4" path="res://laser core cr.png" id="3_kjshm"]
 [ext_resource type="AudioStream" uid="uid://d2kequsak14dr" path="res://buttonpress.ogg" id="5_vi8im"]
 [ext_resource type="AudioStream" uid="uid://by2sf84tvhder" path="res://beep.ogg" id="6_vi8im"]
+[ext_resource type="AudioStream" uid="uid://3nwngtyfa27e" path="res://scram.ogg" id="7_3jcbl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nswqg"]
 font = ExtResource("1_mvdf5")
@@ -47,6 +48,30 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5f4kh"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkuok"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64syb"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nswqg"]
 bg_color = Color(0.39215687, 0, 0, 1)
@@ -491,6 +516,23 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_3jcbl")
 text = "Start cr"
 
+[node name="ScramButton" type="Button" parent="MarginContainer3/ColorRect/MarginContainer/VBoxContainer" unique_id=1536471438]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5f4kh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nkuok")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_64syb")
+text = "Scram cr"
+
 [node name="ColorRect2" type="ColorRect" parent="MarginContainer3" unique_id=1269383412]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -691,4 +733,8 @@ volume_db = -10.0
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=195571601]
 stream = ExtResource("6_vi8im")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1739899595]
+stream = ExtResource("7_3jcbl")
 volume_db = -10.0
