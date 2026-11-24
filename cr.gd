@@ -23,6 +23,10 @@ extends Control
 @onready var injectorL2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton2")
 @onready var injectorL3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton3")
 @onready var injectorL4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton4")
+@onready var injectorL1Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button")
+@onready var injectorL2Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button2")
+@onready var injectorL3Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button3")
+@onready var injectorL4Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button4")
 @onready var catalyzer1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton")
 @onready var catalyzer2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton2")
 @onready var catalyzer3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton3")
@@ -84,7 +88,7 @@ var reactorDestroyVariant: bool = false
 var reactorStalled: bool = false
 
 func _process(delta: float) -> void:
-	if reactorOnline and not reactorMelting:
+	if reactorOnline and not reactorMelting and not reactorStalled:
 		reactorTempText.text = "%d°Cr" % reactorTemp
 		reactorPresText.text = "%dPU" % reactorPres
 		reactorStabText.text = "%d%%" % reactorStab
@@ -226,6 +230,13 @@ func _ready() -> void:
 		buttonPressSound3.play()
 		_scramcr()
 		)
+		
+	if injectorL1Button.is_hovered():
+		injectorL1Switch.DRAW_HOVER
+		
+	if injectorL2Button.is_hovered():
+		injectorL2Switch.DRAW_HOVER
+	
 	injectorL1Button.pressed.connect(func():
 		buttonPressSound2.play()
 		injectionLvl = 1
@@ -488,6 +499,7 @@ func _stallcr() -> void:
 		_warning("!!!  ATTENTION  !!!", "CORE CR STALL IMMINENT\nREHEAT CORE CR NOW")
 		await get_tree().create_timer(21.15).timeout
 		if reactorTemp < 0:
+			reactorTempText.text = "%d+°C" % reactorTemp
 			reactorStalled = true
 			reactorImage.visible = false
 			laserImage.visible = false
@@ -525,7 +537,7 @@ func _scramcr() -> void:
 			create_tween().tween_property(screenEnergy, "position:y", screenEnergy.position.y - 600.0, 0.0)
 			create_tween().tween_property(screenFault, "position:y", screenFault.position.y - 600.0, 0.0)
 			create_tween().tween_property(screenIdk, "position:y", screenIdk.position.y - 600.0, 0.0)
-		fireParticles.visible = false
+		fireParticles.emitting = false
 		explodeColor.visible = false
 		soundExplode.stop()
 		reactorMelting = false
