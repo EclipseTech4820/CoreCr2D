@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://do3tvhm2ekgkx" path="res://intercom/ccrefe.ogg" id="14_nymkk"]
 [ext_resource type="AudioStream" uid="uid://bspp4a6puy87f" path="res://alarm7.ogg" id="15_1w0sj"]
 [ext_resource type="AudioStream" uid="uid://bwug1o2e7qjt1" path="res://intercom/ccrwarning.ogg" id="15_f11kp"]
+[ext_resource type="AudioStream" uid="uid://cjyjssxeudr8s" path="res://explode.ogg" id="16_edtio"]
 [ext_resource type="AudioStream" uid="uid://dxmrlwdstw6le" path="res://alarm4.ogg" id="16_nymkk"]
 [ext_resource type="AudioStream" uid="uid://xhaovsmbs6lq" path="res://alarm5.ogg" id="17_q6kto"]
 [ext_resource type="AudioStream" uid="uid://bqwc7oa47qr7b" path="res://alarm6.ogg" id="18_ttc11"]
@@ -23,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://cou7mvhsfeqfs" path="res://music/project cr.mp3" id="20_ttc11"]
 [ext_resource type="AudioStream" uid="uid://c3city1fjuvjb" path="res://music/its cold in this cr.mp3" id="21_f11kp"]
 [ext_resource type="AudioStream" uid="uid://bqxw3ciw6b65y" path="res://music/efe cr extended.mp3" id="22_gaj70"]
+[ext_resource type="AudioStream" uid="uid://wvhnks0sq4lo" path="res://alarm3.ogg" id="22_udwik"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nswqg"]
 font = ExtResource("1_mvdf5")
@@ -193,6 +195,14 @@ font_size = 20
 font_color = Color(1, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Curve" id="Curve_d0u6y"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.28089893), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_57qmd"]
+offsets = PackedFloat32Array(0, 0.12345679, 1)
+colors = PackedColorArray(1, 0.78431374, 0, 0, 1, 0.7116921, 0, 0.9074074, 1, 0, 0, 0)
+
 [node name="Control" type="Control" unique_id=337564462]
 layout_mode = 3
 anchors_preset = 15
@@ -203,6 +213,7 @@ grow_vertical = 2
 script = ExtResource("1_2dot7")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1383279138]
+z_index = -2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -235,6 +246,7 @@ grow_horizontal = 2
 color = Color(0.19607843, 0.19607843, 0.19607843, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=72977655]
+z_index = -1
 layout_mode = 0
 offset_right = 100.0
 offset_bottom = 300.0
@@ -374,6 +386,7 @@ label_settings = SubResource("LabelSettings_nswqg")
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=891297807]
+z_index = -1
 layout_mode = 0
 offset_left = 700.0
 offset_right = 800.0
@@ -1265,6 +1278,10 @@ stream = ExtResource("14_nymkk")
 [node name="AudioStreamPlayer11" type="AudioStreamPlayer" parent="." unique_id=1709721263]
 stream = ExtResource("15_f11kp")
 
+[node name="AudioStreamPlayer12" type="AudioStreamPlayer" parent="." unique_id=475708648]
+stream = ExtResource("16_edtio")
+volume_db = -5.0
+
 [node name="AlarmCold" type="AudioStreamPlayer" parent="." unique_id=1572456412]
 stream = ExtResource("15_1w0sj")
 volume_db = -7.5
@@ -1288,6 +1305,10 @@ parameters/looping = true
 [node name="AlarmMeltdown" type="AudioStreamPlayer" parent="." unique_id=1475802612]
 stream = ExtResource("19_f11kp")
 volume_db = 15.0
+parameters/looping = true
+
+[node name="AlarmMeltdown2" type="AudioStreamPlayer" parent="." unique_id=1085569721]
+stream = ExtResource("22_udwik")
 parameters/looping = true
 
 [node name="Meltdown" type="AudioStreamPlayer" parent="." unique_id=1375395234]
@@ -1369,3 +1390,32 @@ AVAILABLE "
 label_settings = SubResource("LabelSettings_yf5fn")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ExplodeColor" type="ColorRect" parent="." unique_id=1290376123]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=460745703]
+position = Vector2(400, 300)
+emitting = false
+amount = 500
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(400, 1)
+direction = Vector2(0, -7.5)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 75.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+scale_amount_min = 20.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_d0u6y")
+color_ramp = SubResource("Gradient_57qmd")

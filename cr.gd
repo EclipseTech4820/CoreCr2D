@@ -43,11 +43,13 @@ extends Control
 @onready var intercomInterfere: AudioStreamPlayer = get_node("AudioStreamPlayer9")
 @onready var intercomEFE: AudioStreamPlayer = get_node("AudioStreamPlayer10")
 @onready var intercomWarning: AudioStreamPlayer = get_node("AudioStreamPlayer11")
+@onready var soundExplode: AudioStreamPlayer = get_node("AudioStreamPlayer12")
 @onready var alarmCold: AudioStreamPlayer = get_node("AlarmCold")
 @onready var alarmStall: AudioStreamPlayer = get_node("AlarmStall")
 @onready var alarmOverheat: AudioStreamPlayer = get_node("AlarmOverheat")
 @onready var alarmCritical: AudioStreamPlayer = get_node("AlarmCritical")
 @onready var alarmMeltdown: AudioStreamPlayer = get_node("AlarmMeltdown")
+@onready var alarmMeltdown2: AudioStreamPlayer = get_node("AlarmMeltdown2")
 @onready var musicStall: AudioStreamPlayer = get_node("Stall")
 @onready var musicMeltdown: AudioStreamPlayer = get_node("Meltdown")
 @onready var musicEFE: AudioStreamPlayer = get_node("EFE")
@@ -56,6 +58,14 @@ extends Control
 @onready var warningContainer: MarginContainer = get_node("WarningContainer")
 @onready var warningLabel: Label = get_node("WarningContainer/VBoxContainer/Label")
 @onready var warningLabel2: Label = get_node("WarningContainer/VBoxContainer/Label2")
+@onready var explodeColor: ColorRect = get_node("ExplodeColor")
+@onready var screenTemp: ColorRect = get_node("MarginContainer/VBoxContainer/TempScreen")
+@onready var screenPres: ColorRect = get_node("MarginContainer/VBoxContainer/PresScreen")
+@onready var screenStab: ColorRect = get_node("MarginContainer/VBoxContainer/StabScreen")
+@onready var screenEnergy: ColorRect = get_node("MarginContainer2/VBoxContainer/EnergyScreen")
+@onready var screenFault: ColorRect = get_node("MarginContainer2/VBoxContainer/FaultScreen")
+@onready var screenIdk: ColorRect = get_node("MarginContainer2/VBoxContainer/StatScreen")
+@onready var fireParticles: CPUParticles2D = get_node("CPUParticles2D")
 var reactorTemp = 500
 var reactorPres = 10
 var reactorStab = 100
@@ -424,10 +434,38 @@ func _meltcr() -> void:
 		subtitleContainer.visible = false
 		scramButton.disabled = false
 		_warning("!!!  ATTENTION  !!!", "CORE CR SCRAM SEQUENCE\nAVAILABLE")
-		await get_tree().create_timer(18.5).timeout
+		await get_tree().create_timer(16.5).timeout
 		if not reactorScrammed and reactorMelting:
-			_scramcr()
-			buttonPressSound3.play()
+			if randi_range(0, 1) == 0:
+				_scramcr()
+				buttonPressSound3.play()
+			else:
+				alarmMeltdown2.play()
+				_warning("!!!  DANGER  !!!", "CORE CR SCRAM FAILURE\nCORE CR FAILURE IMMINENT")
+				screenTemp.rotation += 70
+				screenPres.rotation += 70
+				screenStab.rotation -= 70
+				screenEnergy.rotation -= 70
+				screenFault.rotation -= 70
+				screenIdk.rotation += 70
+				fireParticles.emitting = true
+				await get_tree().create_timer(5.0).timeout
+				create_tween().tween_property(screenTemp, "position:y", screenTemp.position.y + 600.0, 5.0)
+				create_tween().tween_property(screenPres, "position:y", screenPres.position.y + 600.0, 5.0)
+				create_tween().tween_property(screenStab, "position:y", screenStab.position.y + 600.0, 5.0)
+				create_tween().tween_property(screenEnergy, "position:y", screenEnergy.position.y + 600.0, 5.0)
+				create_tween().tween_property(screenFault, "position:y", screenFault.position.y + 600.0, 5.0)
+				create_tween().tween_property(screenIdk, "position:y", screenIdk.position.y + 600.0, 5.0)
+				await get_tree().create_timer(42.6).timeout
+				alarmOverheat.stop()
+				alarmCritical.stop()
+				alarmMeltdown.stop()
+				musicMeltdown.stop()
+				explodeColor.visible = true
+				soundExplode.play()
+				await get_tree().create_timer(10.0).timeout
+				_scramcr()
+				
 func _stallcr() -> void:
 	if reactorOnline:
 		musicStall.play()
@@ -445,9 +483,13 @@ func _stallcr() -> void:
 		await get_tree().create_timer(3.25).timeout
 		subtitleContainer.visible = false
 		_warning("!!!  ATTENTION  !!!", "CORE CR STALL IMMINENT\nREHEAT CORE CR NOW")
-		await get_tree().create_timer(20.0).timeout
+		await get_tree().create_timer(21.15).timeout
 		if reactorTemp < 0:
-			_scramcr()
+			reactorImage.visible = false
+			laserImage.visible = false
+			_warning("!!!  ATTENTION  !!!", "CORE CR HAS STALLED")
+		await get_tree().create_timer(8).timeout
+		_scramcr()
 
 func _warning(l1, l2) -> void:
 	warningContainer.visible = true
@@ -465,6 +507,8 @@ func _warning(l1, l2) -> void:
 	
 func _scramcr() -> void:
 	if reactorOnline:
+		explodeColor.visible = false
+		soundExplode.stop()
 		reactorMelting = false
 		scramButton.disabled = true
 		reactorOnline = false
@@ -515,3 +559,4 @@ func _scramcr() -> void:
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 255, 255)
 		musicMeltdown.stop()
 		musicStall.stop()
+		alarmMeltdown2.stop()
