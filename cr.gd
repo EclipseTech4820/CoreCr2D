@@ -510,6 +510,7 @@ func _warning(l1, l2) -> void:
 func _scramcr() -> void:
 	if reactorOnline:
 		if reactorDestroyVariant == true:
+			reactorDestroyVariant = false
 			screenTemp.rotation -= 70
 			screenPres.rotation -= 70
 			screenStab.rotation += 70

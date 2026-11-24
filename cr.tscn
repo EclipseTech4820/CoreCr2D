@@ -677,11 +677,21 @@ label_settings = SubResource("LabelSettings_57qmd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=1050145107]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=819265301]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=1050145107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 alignment = 1
 
-[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1332732967]
+[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1332732967]
 custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
@@ -700,7 +710,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 1"
 
-[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=45618347]
+[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=45618347]
 custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
@@ -719,7 +729,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 2"
 
-[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=334110836]
+[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=334110836]
 custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
@@ -738,7 +748,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 3"
 
-[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=163803366]
+[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=163803366]
 custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
