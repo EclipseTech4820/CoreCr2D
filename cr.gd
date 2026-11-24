@@ -80,6 +80,7 @@ var tempStatus = 2
 var lastTempStatus = -1
 var reactorScrammed: bool = false
 var reactorMelting: bool = false
+var reactorDestroyVariant: bool = false
 
 func _process(delta: float) -> void:
 	if reactorOnline and not reactorMelting:
@@ -440,6 +441,7 @@ func _meltcr() -> void:
 				_scramcr()
 				buttonPressSound3.play()
 			else:
+				reactorDestroyVariant = true
 				alarmMeltdown2.play()
 				_warning("!!!  DANGER  !!!", "CORE CR SCRAM FAILURE\nCORE CR FAILURE IMMINENT")
 				screenTemp.rotation += 70
@@ -507,18 +509,19 @@ func _warning(l1, l2) -> void:
 	
 func _scramcr() -> void:
 	if reactorOnline:
-		screenTemp.rotation -= 70
-		screenPres.rotation -= 70
-		screenStab.rotation += 70
-		screenEnergy.rotation += 70
-		screenFault.rotation += 70
-		screenIdk.rotation -= 70
-		create_tween().tween_property(screenTemp, "position:y", screenTemp.position.y - 600.0, 0.0)
-		create_tween().tween_property(screenPres, "position:y", screenPres.position.y - 600.0, 0.0)
-		create_tween().tween_property(screenStab, "position:y", screenStab.position.y - 600.0, 0.0)
-		create_tween().tween_property(screenEnergy, "position:y", screenEnergy.position.y - 600.0, 0.0)
-		create_tween().tween_property(screenFault, "position:y", screenFault.position.y - 600.0, 0.0)
-		create_tween().tween_property(screenIdk, "position:y", screenIdk.position.y - 600.0, 0.0)
+		if reactorDestroyVariant == true:
+			screenTemp.rotation -= 70
+			screenPres.rotation -= 70
+			screenStab.rotation += 70
+			screenEnergy.rotation += 70
+			screenFault.rotation += 70
+			screenIdk.rotation -= 70
+			create_tween().tween_property(screenTemp, "position:y", screenTemp.position.y - 600.0, 0.0)
+			create_tween().tween_property(screenPres, "position:y", screenPres.position.y - 600.0, 0.0)
+			create_tween().tween_property(screenStab, "position:y", screenStab.position.y - 600.0, 0.0)
+			create_tween().tween_property(screenEnergy, "position:y", screenEnergy.position.y - 600.0, 0.0)
+			create_tween().tween_property(screenFault, "position:y", screenFault.position.y - 600.0, 0.0)
+			create_tween().tween_property(screenIdk, "position:y", screenIdk.position.y - 600.0, 0.0)
 		fireParticles.visible = false
 		explodeColor.visible = false
 		soundExplode.stop()
