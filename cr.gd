@@ -488,8 +488,8 @@ func _stallcr() -> void:
 			reactorImage.visible = false
 			laserImage.visible = false
 			_warning("!!!  ATTENTION  !!!", "CORE CR HAS STALLED")
-		await get_tree().create_timer(8).timeout
-		_scramcr()
+			await get_tree().create_timer(8).timeout
+			_scramcr()
 
 func _warning(l1, l2) -> void:
 	warningContainer.visible = true
@@ -507,6 +507,19 @@ func _warning(l1, l2) -> void:
 	
 func _scramcr() -> void:
 	if reactorOnline:
+		screenTemp.rotation -= 70
+		screenPres.rotation -= 70
+		screenStab.rotation += 70
+		screenEnergy.rotation += 70
+		screenFault.rotation += 70
+		screenIdk.rotation -= 70
+		create_tween().tween_property(screenTemp, "position:y", screenTemp.position.y - 600.0, 0.0)
+		create_tween().tween_property(screenPres, "position:y", screenPres.position.y - 600.0, 0.0)
+		create_tween().tween_property(screenStab, "position:y", screenStab.position.y - 600.0, 0.0)
+		create_tween().tween_property(screenEnergy, "position:y", screenEnergy.position.y - 600.0, 0.0)
+		create_tween().tween_property(screenFault, "position:y", screenFault.position.y - 600.0, 0.0)
+		create_tween().tween_property(screenIdk, "position:y", screenIdk.position.y - 600.0, 0.0)
+		fireParticles.visible = false
 		explodeColor.visible = false
 		soundExplode.stop()
 		reactorMelting = false
