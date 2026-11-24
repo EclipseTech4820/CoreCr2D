@@ -7,12 +7,33 @@
 [ext_resource type="AudioStream" uid="uid://d2kequsak14dr" path="res://buttonpress.ogg" id="5_vi8im"]
 [ext_resource type="AudioStream" uid="uid://by2sf84tvhder" path="res://beep.ogg" id="6_vi8im"]
 [ext_resource type="AudioStream" uid="uid://3nwngtyfa27e" path="res://scram.ogg" id="7_3jcbl"]
+[ext_resource type="AudioStream" uid="uid://2nfu0seh2p78" path="res://intercom/ccrchime.ogg" id="8_537b7"]
+[ext_resource type="AudioStream" uid="uid://bxf5tinme32d4" path="res://intercom/ccrlogin.ogg" id="9_xqeen"]
+[ext_resource type="AudioStream" uid="uid://5waonbmd8ub4" path="res://intercom/ccrstartup.ogg" id="10_en8a1"]
+[ext_resource type="AudioStream" uid="uid://bwrlyctjo527r" path="res://intercom/ccrstall.ogg" id="11_vxxsy"]
+[ext_resource type="AudioStream" uid="uid://b7nexdtrhan6q" path="res://intercom/ccrmelt.ogg" id="12_lrc50"]
+[ext_resource type="AudioStream" uid="uid://deuyx1f0k1d72" path="res://intercom/ccrinterfere.ogg" id="13_1w0sj"]
+[ext_resource type="AudioStream" uid="uid://do3tvhm2ekgkx" path="res://intercom/ccrefe.ogg" id="14_nymkk"]
+[ext_resource type="AudioStream" uid="uid://bspp4a6puy87f" path="res://alarm7.ogg" id="15_1w0sj"]
+[ext_resource type="AudioStream" uid="uid://bwug1o2e7qjt1" path="res://intercom/ccrwarning.ogg" id="15_f11kp"]
+[ext_resource type="AudioStream" uid="uid://dxmrlwdstw6le" path="res://alarm4.ogg" id="16_nymkk"]
+[ext_resource type="AudioStream" uid="uid://xhaovsmbs6lq" path="res://alarm5.ogg" id="17_q6kto"]
+[ext_resource type="AudioStream" uid="uid://bqwc7oa47qr7b" path="res://alarm6.ogg" id="18_ttc11"]
+[ext_resource type="AudioStream" uid="uid://de62kubwohff3" path="res://alarm.ogg" id="19_f11kp"]
+[ext_resource type="AudioStream" uid="uid://cou7mvhsfeqfs" path="res://music/project cr.mp3" id="20_ttc11"]
+[ext_resource type="AudioStream" uid="uid://c3city1fjuvjb" path="res://music/its cold in this cr.mp3" id="21_f11kp"]
+[ext_resource type="AudioStream" uid="uid://bqxw3ciw6b65y" path="res://music/efe cr extended.mp3" id="22_gaj70"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nswqg"]
 font = ExtResource("1_mvdf5")
 
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_nswqg"]
 file = "res://startup cr 2.ogv"
+
+[sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
+font = ExtResource("1_mvdf5")
+font_size = 12
+font_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
 
 [sub_resource type="Theme" id="Theme_vi8im"]
 default_font = ExtResource("1_mvdf5")
@@ -97,6 +118,14 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 1, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.39215687, 0, 0.19607843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0.44313726, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1te7w"]
 bg_color = Color(0, 0.39215687, 0.39215687, 1)
 border_width_left = 1
@@ -104,6 +133,65 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0, 0, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0, 0.39215687, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0, 0.19607843, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.44313726, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rdjtt"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+bg_color = Color(0, 0, 0, 0.39215687)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f11kp"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = ExtResource("1_mvdf5")
+font_size = 30
+font_color = Color(1, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaj70"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = ExtResource("1_mvdf5")
+font_size = 20
+font_color = Color(1, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" unique_id=337564462]
 layout_mode = 3
@@ -500,6 +588,13 @@ theme_override_constants/margin_bottom = 5
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/ColorRect/MarginContainer" unique_id=1433819108]
 layout_mode = 2
 
+[node name="Label4" type="Label" parent="MarginContainer3/ColorRect/MarginContainer/VBoxContainer" unique_id=155784196]
+layout_mode = 2
+text = "REACTOR POWER CONTROLS"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="StartButton" type="Button" parent="MarginContainer3/ColorRect/MarginContainer/VBoxContainer" unique_id=631220620]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
@@ -535,13 +630,19 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_64syb")
 disabled = true
 text = "Scram cr"
 
-[node name="ColorRect2" type="ColorRect" parent="MarginContainer3" unique_id=1269383412]
-custom_minimum_size = Vector2(200, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3" unique_id=308372821]
+custom_minimum_size = Vector2(585, 0)
+custom_maximum_size = Vector2(585, -1)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer3/HBoxContainer" unique_id=1269383412]
+custom_minimum_size = Vector2(192, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 color = Color(0.39215687, 0.39215687, 0.39215687, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer3/ColorRect2" unique_id=7472838]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer3/HBoxContainer/ColorRect2" unique_id=7472838]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -553,15 +654,22 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/ColorRect2/MarginContainer" unique_id=239120467]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer" unique_id=239120467]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer" unique_id=1050145107]
+[node name="Label" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=383448559]
+layout_mode = 2
+text = "INJECTION CONTROLS"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=1050145107]
 layout_mode = 2
 alignment = 1
 
-[node name="InjButton" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1332732967]
-custom_minimum_size = Vector2(45, 50)
+[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1332732967]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -579,8 +687,8 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 1"
 
-[node name="InjButton2" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=45618347]
-custom_minimum_size = Vector2(45, 50)
+[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=45618347]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -598,8 +706,8 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 2"
 
-[node name="InjButton3" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=334110836]
-custom_minimum_size = Vector2(45, 50)
+[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=334110836]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -617,8 +725,8 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 3"
 
-[node name="InjButton4" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=163803366]
-custom_minimum_size = Vector2(45, 50)
+[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=163803366]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -636,12 +744,405 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
 text = "Inj.
 Lvl. 4"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer" unique_id=642423826]
+[node name="Label2" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=1448844462]
+layout_mode = 2
+text = "CATALYZER CONTROLS"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=642423826]
 layout_mode = 2
 alignment = 1
 
-[node name="CatButton" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1449468260]
-custom_minimum_size = Vector2(45, 50)
+[node name="CatButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1449468260]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "Cat.
+1"
+
+[node name="CatButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1031726036]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "Cat.
+2"
+
+[node name="CatButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=133793465]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "Cat
+3"
+
+[node name="CatButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1889630348]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0.44313726, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "Cat.
+4"
+
+[node name="ColorRect3" type="ColorRect" parent="MarginContainer3/HBoxContainer" unique_id=1193290700]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer3/HBoxContainer/ColorRect3" unique_id=574386317]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer" unique_id=672631930]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=1874387789]
+layout_mode = 2
+text = "COOLANT CONTROLS"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=857047022]
+layout_mode = 2
+alignment = 1
+
+[node name="CoolantButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=607327000]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
+text = "Cool.
+OFF"
+
+[node name="CoolantButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=288719182]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
+text = "Cool.
+Lvl. 1"
+
+[node name="CoolantButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=120274097]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
+text = "Cool.
+Lvl. 2"
+
+[node name="CoolantButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1868816071]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
+text = "Cool.
+Lvl. 3"
+
+[node name="Label4" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=1464765755]
+layout_mode = 2
+text = "RELIEF VALVE CONTROLS"
+label_settings = SubResource("LabelSettings_57qmd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=309586785]
+layout_mode = 2
+alignment = 1
+
+[node name="RVButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=948681287]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "R.V.
+1"
+
+[node name="RVButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1318389133]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "R.V.
+2"
+
+[node name="RVButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=619931317]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "R.V.
+3"
+
+[node name="RVButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2133189104]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0.44313726, 1, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_1te7w")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+toggle_mode = true
+text = "R.V.
+4"
+
+[node name="ColorRect4" type="ColorRect" parent="MarginContainer3/HBoxContainer" unique_id=1208501499]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer3/HBoxContainer/ColorRect4" unique_id=1611783569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer" unique_id=1920128098]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer" unique_id=1621157330]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1889489738]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+text = "Inj.
+Lvl. 1"
+
+[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1080679323]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+text = "Inj.
+Lvl. 2"
+
+[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1937296351]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+text = "Inj.
+Lvl. 3"
+
+[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2000350098]
+custom_minimum_size = Vector2(43, 50)
+layout_mode = 2
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxFlat_nswqg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_6duvp")
+text = "Inj.
+Lvl. 4"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer" unique_id=1515573693]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="CatButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1045653562]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -660,8 +1161,8 @@ toggle_mode = true
 text = "Cat.
 1"
 
-[node name="CatButton2" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1031726036]
-custom_minimum_size = Vector2(45, 50)
+[node name="CatButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1264474986]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -680,8 +1181,8 @@ toggle_mode = true
 text = "Cat.
 2"
 
-[node name="CatButton3" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=133793465]
-custom_minimum_size = Vector2(45, 50)
+[node name="CatButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=688904184]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -700,8 +1201,8 @@ toggle_mode = true
 text = "Cat
 3"
 
-[node name="CatButton4" type="Button" parent="MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1889630348]
-custom_minimum_size = Vector2(45, 50)
+[node name="CatButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect4/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=906091128]
+custom_minimum_size = Vector2(43, 50)
 layout_mode = 2
 theme = SubResource("Theme_vi8im")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
@@ -722,7 +1223,6 @@ text = "Cat.
 
 [node name="controlcover" type="ColorRect" parent="MarginContainer3" unique_id=60759394]
 z_index = 2
-z_as_relative = false
 custom_minimum_size = Vector2(585, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -740,3 +1240,132 @@ volume_db = -10.0
 [node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=1739899595]
 stream = ExtResource("7_3jcbl")
 volume_db = -10.0
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=2049703586]
+stream = ExtResource("8_537b7")
+
+[node name="AudioStreamPlayer5" type="AudioStreamPlayer" parent="." unique_id=1724651818]
+stream = ExtResource("9_xqeen")
+
+[node name="AudioStreamPlayer6" type="AudioStreamPlayer" parent="." unique_id=1869701557]
+stream = ExtResource("10_en8a1")
+
+[node name="AudioStreamPlayer7" type="AudioStreamPlayer" parent="." unique_id=1082979683]
+stream = ExtResource("11_vxxsy")
+
+[node name="AudioStreamPlayer8" type="AudioStreamPlayer" parent="." unique_id=1717925686]
+stream = ExtResource("12_lrc50")
+
+[node name="AudioStreamPlayer9" type="AudioStreamPlayer" parent="." unique_id=1285642913]
+stream = ExtResource("13_1w0sj")
+
+[node name="AudioStreamPlayer10" type="AudioStreamPlayer" parent="." unique_id=18243555]
+stream = ExtResource("14_nymkk")
+
+[node name="AudioStreamPlayer11" type="AudioStreamPlayer" parent="." unique_id=1709721263]
+stream = ExtResource("15_f11kp")
+
+[node name="AlarmCold" type="AudioStreamPlayer" parent="." unique_id=1572456412]
+stream = ExtResource("15_1w0sj")
+volume_db = -7.5
+parameters/looping = true
+
+[node name="AlarmStall" type="AudioStreamPlayer" parent="." unique_id=1208128307]
+stream = ExtResource("16_nymkk")
+volume_db = -2.5
+parameters/looping = true
+
+[node name="AlarmOverheat" type="AudioStreamPlayer" parent="." unique_id=1634318710]
+stream = ExtResource("17_q6kto")
+volume_db = -7.5
+parameters/looping = true
+
+[node name="AlarmCritical" type="AudioStreamPlayer" parent="." unique_id=1068856734]
+stream = ExtResource("18_ttc11")
+volume_db = -15.0
+parameters/looping = true
+
+[node name="AlarmMeltdown" type="AudioStreamPlayer" parent="." unique_id=1475802612]
+stream = ExtResource("19_f11kp")
+volume_db = 15.0
+parameters/looping = true
+
+[node name="Meltdown" type="AudioStreamPlayer" parent="." unique_id=1375395234]
+stream = ExtResource("20_ttc11")
+volume_db = -5.0
+parameters/looping = true
+
+[node name="Stall" type="AudioStreamPlayer" parent="." unique_id=2119973284]
+stream = ExtResource("21_f11kp")
+volume_db = -5.0
+parameters/looping = true
+
+[node name="EFE" type="AudioStreamPlayer" parent="." unique_id=729015996]
+stream = ExtResource("22_gaj70")
+parameters/looping = true
+
+[node name="SubtitleContainer" type="MarginContainer" parent="." unique_id=1770165547]
+visible = false
+z_index = 5
+custom_minimum_size = Vector2(600, 125)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Label" type="Label" parent="SubtitleContainer" unique_id=4251300]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_rdjtt")
+text = " oh no "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarningContainer" type="MarginContainer" parent="." unique_id=1941903292]
+visible = false
+z_index = 5
+custom_minimum_size = Vector2(600, 300)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WarningContainer" unique_id=952136358]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="WarningContainer/VBoxContainer" unique_id=1606863393]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_f11kp")
+text = "!!!  ATTENTION  !!!"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="WarningContainer/VBoxContainer" unique_id=1925766688]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaj70")
+text = "CORE CR SCRAM SEQUENCE
+AVAILABLE "
+label_settings = SubResource("LabelSettings_yf5fn")
+horizontal_alignment = 1
+vertical_alignment = 1

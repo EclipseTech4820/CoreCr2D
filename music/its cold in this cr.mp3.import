@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c3city1fjuvjb"
+path="res://.godot/imported/its cold in this cr.mp3-31d7afe2b45a0e5e167b950e0aaf16b2.mp3str"
+
+[deps]
+
+source_file="res://music/its cold in this cr.mp3"
+dest_files=["res://.godot/imported/its cold in this cr.mp3-31d7afe2b45a0e5e167b950e0aaf16b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

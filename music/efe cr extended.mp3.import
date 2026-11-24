@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bqxw3ciw6b65y"
+path="res://.godot/imported/efe cr extended.mp3-866dd01d62555ded6126771bce375737.mp3str"
+
+[deps]
+
+source_file="res://music/efe cr extended.mp3"
+dest_files=["res://.godot/imported/efe cr extended.mp3-866dd01d62555ded6126771bce375737.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

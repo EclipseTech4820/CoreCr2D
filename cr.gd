@@ -19,14 +19,43 @@ extends Control
 @onready var faultText: Label = get_node("MarginContainer2/VBoxContainer/FaultScreen/Label2")
 @onready var faultText2: Label = get_node("MarginContainer2/VBoxContainer/FaultScreen/Label3")
 @onready var statusText: Label = get_node("MarginContainer2/VBoxContainer/StatScreen/Label2")
-@onready var injectorL1Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton")
-@onready var injectorL2Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton2")
-@onready var injectorL3Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton3")
-@onready var injectorL4Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton4")
-@onready var catalyzer1Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton")
-@onready var catalyzer2Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton2")
-@onready var catalyzer3Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton3")
-@onready var catalyzer4Button: Button = get_node("MarginContainer3/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton4")
+@onready var injectorL1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton")
+@onready var injectorL2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton2")
+@onready var injectorL3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton3")
+@onready var injectorL4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton4")
+@onready var catalyzer1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton")
+@onready var catalyzer2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton2")
+@onready var catalyzer3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton3")
+@onready var catalyzer4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton4")
+@onready var coolant1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton")
+@onready var coolant2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton2")
+@onready var coolant3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton3")
+@onready var coolant4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton4")
+@onready var relief1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton")
+@onready var relief2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton2")
+@onready var relief3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton3")
+@onready var relief4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton4")
+@onready var intercomChime: AudioStreamPlayer = get_node("AudioStreamPlayer4")
+@onready var intercomLogin: AudioStreamPlayer = get_node("AudioStreamPlayer5")
+@onready var intercomStart: AudioStreamPlayer = get_node("AudioStreamPlayer6")
+@onready var intercomStall: AudioStreamPlayer = get_node("AudioStreamPlayer7")
+@onready var intercomMelt: AudioStreamPlayer = get_node("AudioStreamPlayer8")
+@onready var intercomInterfere: AudioStreamPlayer = get_node("AudioStreamPlayer9")
+@onready var intercomEFE: AudioStreamPlayer = get_node("AudioStreamPlayer10")
+@onready var intercomWarning: AudioStreamPlayer = get_node("AudioStreamPlayer11")
+@onready var alarmCold: AudioStreamPlayer = get_node("AlarmCold")
+@onready var alarmStall: AudioStreamPlayer = get_node("AlarmStall")
+@onready var alarmOverheat: AudioStreamPlayer = get_node("AlarmOverheat")
+@onready var alarmCritical: AudioStreamPlayer = get_node("AlarmCritical")
+@onready var alarmMeltdown: AudioStreamPlayer = get_node("AlarmMeltdown")
+@onready var musicStall: AudioStreamPlayer = get_node("Stall")
+@onready var musicMeltdown: AudioStreamPlayer = get_node("Meltdown")
+@onready var musicEFE: AudioStreamPlayer = get_node("EFE")
+@onready var subtitleContainer: MarginContainer = get_node("SubtitleContainer")
+@onready var subtitleLabel: Label = get_node("SubtitleContainer/Label")
+@onready var warningContainer: MarginContainer = get_node("WarningContainer")
+@onready var warningLabel: Label = get_node("WarningContainer/VBoxContainer/Label")
+@onready var warningLabel2: Label = get_node("WarningContainer/VBoxContainer/Label2")
 var reactorTemp = 500
 var reactorPres = 10
 var reactorStab = 100
@@ -35,9 +64,15 @@ var reactorOnline: bool = false
 var timePassed: float = 0.0
 var injectionLvl = 1
 var catalyzersOn = 0
+var coolantLvl = 0
+var reliefValvesOn = 0
+var tempStatus = 2
+var lastTempStatus = -1
+var reactorScrammed: bool = false
+var reactorMelting: bool = false
 
 func _process(delta: float) -> void:
-	if reactorOnline:
+	if reactorOnline and not reactorMelting:
 		reactorTempText.text = "%d°Cr" % reactorTemp
 		reactorPresText.text = "%dPU" % reactorPres
 		reactorStabText.text = "%d%%" % reactorStab
@@ -63,26 +98,122 @@ func _process(delta: float) -> void:
 				reactorTemp += 9
 			elif catalyzersOn == 4:
 				reactorTemp += 12
+			
+			if coolantLvl == 0:
+				reactorTemp -= 0
+			elif coolantLvl == 1:
+				reactorTemp -= 2
+			elif coolantLvl == 2:
+				reactorTemp -= 4
+			elif coolantLvl == 3:
+				reactorTemp -= 8
+			
+			if reliefValvesOn == 1:
+				reactorTemp -= 1
+			elif reliefValvesOn == 2:
+				reactorTemp -= 2
+			elif reliefValvesOn == 3:
+				reactorTemp -= 3
+			elif reliefValvesOn == 4:
+				reactorTemp -= 4
+				
 		
-		if reactorTemp < 100:
-			reactorTempStatText.text = "Cold"
+		if reactorTemp < 0:
+			tempStatus = 0
+		elif reactorTemp < 100 and reactorTemp > 0:
+			tempStatus = 1
 		elif reactorTemp > 100 and reactorTemp < 500:
-			reactorTempStatText.text = "Stable"
+			tempStatus = 2
 		elif reactorTemp > 500 and reactorTemp < 750:
-			reactorTempStatText.text = "Acceptable"
+			tempStatus = 3
 		elif reactorTemp > 750 and reactorTemp < 1000:
-			reactorTempStatText.text = "Overheat"
+			tempStatus = 4
 		elif reactorTemp > 1000 and reactorTemp < 1400:
-			reactorTempStatText.text = "Critical"
+			tempStatus = 5
 		elif reactorTemp > 1400:
-			reactorTempStatText.text = "MELTDOWN"
+			tempStatus = 6
+		
+		if tempStatus != lastTempStatus:
+			lastTempStatus = tempStatus
+			_applyTempStatus()
+			
+func _applyTempStatus() -> void:
+	if tempStatus == 0:
+		reactorTempStatText.text = "STALL"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 0, 255)
+		alarmStall.play()
+		alarmCold.play()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		_stallcr()
+	elif tempStatus == 1:
+		reactorTempStatText.text = "Cold"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 255)
+		alarmStall.stop()
+		alarmCold.play()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		musicStall.stop()
+	elif tempStatus == 2:
+		reactorTempStatText.text = "Stable"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 0)
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+	elif tempStatus == 3:
+		reactorTempStatText.text = "Acceptable"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(150, 255, 0)
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+	elif tempStatus == 4:
+		reactorTempStatText.text = "Overheat"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 255, 0)
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+	elif tempStatus == 5:
+		reactorTempStatText.text = "Critical"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 150, 0)
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.play()
+		alarmMeltdown.stop()
+	elif tempStatus == 6:
+		reactorTempStatText.text = "MELTDOWN"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 0, 0)
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.play()
+		alarmMeltdown.play()
+		_meltcr()
 
 
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	startupButton.pressed.connect(_startupcr)
-	scramButton.pressed.connect(_scramcr)
+	scramButton.pressed.connect(func():
+		buttonPressSound3.play()
+		_scramcr()
+		)
 	injectorL1Button.pressed.connect(func():
 		buttonPressSound2.play()
 		injectionLvl = 1
@@ -120,41 +251,115 @@ func _ready() -> void:
 		if is_on:
 			buttonPressSound2.play()
 			catalyzersOn += 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		else:
 			buttonPressSound2.play()
 			catalyzersOn -= 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		)
 	catalyzer2Button.toggled.connect(func(is_on: bool):
 		if is_on:
 			buttonPressSound2.play()
 			catalyzersOn += 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		else:
 			buttonPressSound2.play()
 			catalyzersOn -= 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		)
 	catalyzer3Button.toggled.connect(func(is_on: bool):
 		if is_on:
 			buttonPressSound2.play()
 			catalyzersOn += 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		else:
 			buttonPressSound2.play()
 			catalyzersOn -= 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		)
 	catalyzer4Button.toggled.connect(func(is_on: bool):
 		if is_on:
 			buttonPressSound2.play()
 			catalyzersOn += 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
 		else:
 			buttonPressSound2.play()
 			catalyzersOn -= 1
-			print(catalyzersOn)
+			print("Catalyzers on: %d" % catalyzersOn)
+		)
+	
+	coolant1Button.pressed.connect(func():
+		buttonPressSound2.play()
+		coolantLvl = 0
+		coolant1Button.disabled = true
+		coolant2Button.disabled = false
+		coolant3Button.disabled = false
+		coolant4Button.disabled = false
+		)
+	coolant2Button.pressed.connect(func():
+		buttonPressSound2.play()
+		coolantLvl = 1
+		coolant1Button.disabled = false
+		coolant2Button.disabled = true
+		coolant3Button.disabled = false
+		coolant4Button.disabled = false
+		)
+	coolant3Button.pressed.connect(func():
+		buttonPressSound2.play()
+		coolantLvl = 2
+		coolant1Button.disabled = false
+		coolant2Button.disabled = false
+		coolant3Button.disabled = true
+		coolant4Button.disabled = false
+		)
+	coolant4Button.pressed.connect(func():
+		buttonPressSound2.play()
+		coolantLvl = 3
+		coolant1Button.disabled = false
+		coolant2Button.disabled = false
+		coolant3Button.disabled = false
+		coolant4Button.disabled = true
+		)
+	
+	relief1Button.toggled.connect(func(is_on: bool):
+		if is_on:
+			buttonPressSound2.play()
+			reliefValvesOn += 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		else:
+			buttonPressSound2.play()
+			reliefValvesOn -= 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		)
+	relief2Button.toggled.connect(func(is_on: bool):
+		if is_on:
+			buttonPressSound2.play()
+			reliefValvesOn += 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		else:
+			buttonPressSound2.play()
+			reliefValvesOn -= 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		)
+	relief3Button.toggled.connect(func(is_on: bool):
+		if is_on:
+			buttonPressSound2.play()
+			reliefValvesOn += 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		else:
+			buttonPressSound2.play()
+			reliefValvesOn -= 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		)
+	relief4Button.toggled.connect(func(is_on: bool):
+		if is_on:
+			buttonPressSound2.play()
+			reliefValvesOn += 1
+			print("Relief Valves on: %d" % reliefValvesOn)
+		else:
+			buttonPressSound2.play()
+			reliefValvesOn -= 1
+			print("Relief Valves on: %d" % reliefValvesOn)
 		)
 	
 	faultText.text = "NONE"
@@ -163,6 +368,22 @@ func _startupcr() -> void:
 	if not reactorOnline:
 		buttonPressSound.play()
 		startupButton.disabled = true
+		await get_tree().create_timer(1.0).timeout
+		subtitleContainer.visible = true
+		subtitleLabel.text = "(Intercom Chime)"
+		intercomChime.play()
+		await get_tree().create_timer(1.0).timeout
+		intercomStart.play()
+		subtitleLabel.text = "Attention!"
+		await get_tree().create_timer(1.0).timeout
+		subtitleLabel.text = "The core cr startup sequence has been initiated!"
+		_warning("!!!  ATTENTION  !!!", "CORE CR STARTUP SEQUENCE\nACTIVATED")
+		await get_tree().create_timer(4.0).timeout
+		subtitleLabel.text = "The system will attempt to start the core cr in T-..."
+		await get_tree().create_timer(4.0).timeout
+		subtitleLabel.text = "2 Seconds."
+		await get_tree().create_timer(1.0).timeout
+		subtitleContainer.visible = false
 		await get_tree().create_timer(1.0).timeout
 		startupVideo.visible = true
 		startupVideo.play()
@@ -179,12 +400,73 @@ func _startupcr() -> void:
 		faultText.text = "TURBINE"
 		faultText2.text = "UNSYNC"
 		injectorL1Button.disabled = true
-		scramButton.disabled = false
+		coolant1Button.disabled = true
 
+func _meltcr() -> void:
+	if reactorOnline:
+		reactorMelting = true
+		reactorTempText.text = "%d+°Cr" % reactorTemp
+		musicMeltdown.play()
+		await get_tree().create_timer(3.0).timeout
+		subtitleContainer.visible = true
+		subtitleLabel.text = "(Intercom Chime)"
+		intercomChime.play()
+		await get_tree().create_timer(1.0).timeout
+		intercomMelt.play()
+		subtitleLabel.text = "Danger!"
+		await get_tree().create_timer(0.9).timeout
+		subtitleLabel.text = "Core cr temperature limit has been reached!"
+		await get_tree().create_timer(3.1).timeout
+		subtitleLabel.text = "SCRAM will be automatically attempted in T-..."
+		await get_tree().create_timer(3.5).timeout
+		subtitleLabel.text = "20 Seconds."
+		await get_tree().create_timer(1.5).timeout
+		subtitleContainer.visible = false
+		scramButton.disabled = false
+		_warning("!!!  ATTENTION  !!!", "CORE CR SCRAM SEQUENCE\nAVAILABLE")
+		await get_tree().create_timer(18.5).timeout
+		if not reactorScrammed and reactorMelting:
+			_scramcr()
+			buttonPressSound3.play()
+func _stallcr() -> void:
+	if reactorOnline:
+		musicStall.play()
+		await get_tree().create_timer(3.0).timeout
+		subtitleContainer.visible = true
+		subtitleLabel.text = "(Intercom Chime)"
+		intercomChime.play()
+		await get_tree().create_timer(1.0).timeout
+		intercomStall.play()
+		subtitleLabel.text = "Warning!"
+		await get_tree().create_timer(0.85).timeout
+		subtitleLabel.text = "Core cr stall imminent!"
+		await get_tree().create_timer(1.65).timeout
+		subtitleLabel.text = "Reheat the core cr to normal temperatures immediately!"
+		await get_tree().create_timer(3.25).timeout
+		subtitleContainer.visible = false
+		_warning("!!!  ATTENTION  !!!", "CORE CR STALL IMMINENT\nREHEAT CORE CR NOW")
+		await get_tree().create_timer(20.0).timeout
+		if reactorTemp < 0:
+			_scramcr()
+
+func _warning(l1, l2) -> void:
+	warningContainer.visible = true
+	warningLabel.text = l1
+	warningLabel2.text = l2
+	intercomWarning.play()
+	while intercomWarning.playing == true:
+		await get_tree().create_timer(0.5).timeout
+		warningLabel.text = ""
+		await get_tree().create_timer(0.5).timeout
+		warningLabel.text = l1
+		
+	if intercomWarning.playing == false:
+		warningContainer.visible = false
+	
 func _scramcr() -> void:
 	if reactorOnline:
+		reactorMelting = false
 		scramButton.disabled = true
-		buttonPressSound3.play()
 		reactorOnline = false
 		reactorImage.visible = false
 		laserImage.visible = false
@@ -199,6 +481,16 @@ func _scramcr() -> void:
 		catalyzer3Button.button_pressed = false
 		catalyzer4Button.button_pressed = false
 		catalyzersOn = 0
+		coolant1Button.disabled = false
+		coolant2Button.disabled = false
+		coolant3Button.disabled = false
+		coolant4Button.disabled = false
+		coolantLvl = 0
+		relief1Button.button_pressed = false
+		relief2Button.button_pressed = false
+		relief3Button.button_pressed = false
+		relief4Button.button_pressed = false
+		reliefValvesOn = 0
 		reactorTempStatText.text = "Offline"
 		reactorPresStatText.text = "Offline"
 		reactorStabStatText.text = "Offline"
@@ -214,3 +506,12 @@ func _scramcr() -> void:
 		reactorPres = 10
 		reactorStab = 100
 		reactorEnergy = 0
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 255, 255)
+		musicMeltdown.stop()
+		musicStall.stop()
