@@ -19,10 +19,10 @@ extends Control
 @onready var faultText: Label = get_node("MarginContainer2/VBoxContainer/FaultScreen/Label2")
 @onready var faultText2: Label = get_node("MarginContainer2/VBoxContainer/FaultScreen/Label3")
 @onready var statusText: Label = get_node("MarginContainer2/VBoxContainer/StatScreen/Label2")
-@onready var injectorL1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton")
-@onready var injectorL2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton2")
-@onready var injectorL3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton3")
-@onready var injectorL4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer/InjButton4")
+@onready var injectorL1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton")
+@onready var injectorL2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton2")
+@onready var injectorL3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton3")
+@onready var injectorL4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton4")
 @onready var catalyzer1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton")
 @onready var catalyzer2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton2")
 @onready var catalyzer3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton3")
@@ -81,6 +81,7 @@ var lastTempStatus = -1
 var reactorScrammed: bool = false
 var reactorMelting: bool = false
 var reactorDestroyVariant: bool = false
+var reactorStalled: bool = false
 
 func _process(delta: float) -> void:
 	if reactorOnline and not reactorMelting:
@@ -487,6 +488,7 @@ func _stallcr() -> void:
 		_warning("!!!  ATTENTION  !!!", "CORE CR STALL IMMINENT\nREHEAT CORE CR NOW")
 		await get_tree().create_timer(21.15).timeout
 		if reactorTemp < 0:
+			reactorStalled = true
 			reactorImage.visible = false
 			laserImage.visible = false
 			_warning("!!!  ATTENTION  !!!", "CORE CR HAS STALLED")
