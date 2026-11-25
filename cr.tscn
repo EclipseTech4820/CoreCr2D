@@ -96,6 +96,18 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2lqgq"]
+bg_color = Color(0.39215687, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2lqgq"]
+font = ExtResource("1_mvdf5")
+font_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rdjtt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_udwik"]
@@ -107,33 +119,6 @@ border_color = Color(1, 0, 0, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ufmmr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfrls"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_optgo"]
-bg_color = Color(0.39215687, 0, 0, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_260tv"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rw4ph"]
-bg_color = Color(1, 0, 0, 0.39215687)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0yvh"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_krvl0"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_2lqgq"]
-font = ExtResource("1_mvdf5")
-font_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2lqgq"]
-bg_color = Color(0.39215687, 0, 0, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
 bg_color = Color(0.39215687, 0, 0.19607843, 1)
@@ -159,7 +144,7 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 1, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gngh"]
 bg_color = Color(0, 0, 0.39215687, 1)
 border_width_left = 1
 border_width_top = 1
@@ -167,21 +152,9 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi8im"]
-bg_color = Color(0, 0.39215687, 0.39215687, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0, 0.39215687, 0, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 1, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_fcnqv"]
+font = ExtResource("1_mvdf5")
+font_color = Color(0, 0, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
 bg_color = Color(0, 0.19607843, 0.39215687, 1)
@@ -198,6 +171,14 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi8im"]
+bg_color = Color(0, 0.39215687, 0.39215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rdjtt"]
 content_margin_left = 10.0
@@ -721,96 +702,34 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 color = Color(1, 1, 1, 0)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=1050145107]
+[node name="ColorRect5" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=2129768421]
 z_index = 1
+custom_minimum_size = Vector2(10, 5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -8.0
+offset_right = 70.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.19607843, 0, 0, 1)
+
+[node name="BGButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=928290365]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1332732967]
-custom_minimum_size = Vector2(35, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
-
-[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=552419833]
-custom_minimum_size = Vector2(35, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
-
-[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1616611085]
-custom_minimum_size = Vector2(35, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
-
-[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=408567908]
-custom_minimum_size = Vector2(35, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_2lqgq")
+disabled = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=1823329296]
 z_index = 1
@@ -821,85 +740,36 @@ anchor_bottom = 1.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 35
 alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=849384219]
-custom_minimum_size = Vector2(15, 30)
+[node name="ColorRect" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=264524206]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_optgo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_260tv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rw4ph")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_y0yvh")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_krvl0")
-disabled = true
+color = Color(1, 0, 0, 1)
 
-[node name="Button2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=214028393]
-custom_minimum_size = Vector2(15, 30)
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=407981570]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_optgo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_260tv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rw4ph")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_y0yvh")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_krvl0")
+color = Color(1, 0, 0, 0)
 
-[node name="Button3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=2053692178]
-custom_minimum_size = Vector2(15, 30)
+[node name="ColorRect3" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=45308312]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_optgo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_260tv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rw4ph")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_y0yvh")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_krvl0")
+color = Color(1, 0, 0, 0)
 
-[node name="Button4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=357153917]
-custom_minimum_size = Vector2(15, 30)
+[node name="ColorRect4" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=740371394]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_optgo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_260tv")
-theme_override_styles/hover = SubResource("StyleBoxFlat_rw4ph")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_y0yvh")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_krvl0")
+color = Color(1, 0, 0, 0)
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=798211412]
 z_index = 1
@@ -907,7 +777,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 35.0
+offset_top = 31.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 30
@@ -945,15 +816,101 @@ label_settings = SubResource("LabelSettings_2lqgq")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BGButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=928290365]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect" unique_id=1050145107]
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/disabled = SubResource("StyleBoxFlat_2lqgq")
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="InjButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1332732967]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
 disabled = true
+
+[node name="InjButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=552419833]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+
+[node name="InjButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1616611085]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+
+[node name="InjButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=408567908]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
 
 [node name="Label2" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer" unique_id=1448844462]
 layout_mode = 2
@@ -1074,85 +1031,220 @@ label_settings = SubResource("LabelSettings_57qmd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=857047022]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=502686237]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect5" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect" unique_id=1242202066]
+z_index = 1
+custom_minimum_size = Vector2(10, 5)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -8.0
+offset_right = 70.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0.19607843, 1)
+
+[node name="BGButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect" unique_id=209442408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3gngh")
+disabled = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect" unique_id=1668538222]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 35
 alignment = 1
 
-[node name="CoolantButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=607327000]
-custom_minimum_size = Vector2(43, 50)
+[node name="ColorRect" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=1677254527]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(0, 0, 1, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
-text = "Cool.
-OFF"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 1, 1)
 
-[node name="CoolantButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=288719182]
-custom_minimum_size = Vector2(43, 50)
+[node name="ColorRect2" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=2082745740]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(0, 0, 1, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
-text = "Cool.
-Lvl. 1"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 1, 0)
 
-[node name="CoolantButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=120274097]
-custom_minimum_size = Vector2(43, 50)
+[node name="ColorRect3" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=172643354]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
-theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(0, 0, 1, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
-theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
-text = "Cool.
-Lvl. 2"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 1, 0)
 
-[node name="CoolantButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1868816071]
-custom_minimum_size = Vector2(43, 50)
+[node name="ColorRect4" type="ColorRect" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3" unique_id=1960741665]
+custom_minimum_size = Vector2(10, 25)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 1, 0)
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect" unique_id=704568430]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 31.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer2" unique_id=1179281422]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_fcnqv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer2" unique_id=693404827]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_fcnqv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer2" unique_id=1506993406]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+text = "2"
+label_settings = SubResource("LabelSettings_fcnqv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer2" unique_id=1671957033]
+custom_minimum_size = Vector2(15, 0)
+layout_mode = 2
+text = "3"
+label_settings = SubResource("LabelSettings_fcnqv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect" unique_id=1461650639]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CoolantButton" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1834853373]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme = SubResource("Theme_vi8im")
-theme_override_colors/font_color = Color(0, 0, 1, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 1, 1)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
-theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kjshm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2dot7")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_vi8im")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_yf5fn")
-text = "Cool.
-Lvl. 3"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+disabled = true
+
+[node name="CoolantButton2" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=2050243344]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+
+[node name="CoolantButton3" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=134904945]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
+
+[node name="CoolantButton4" type="Button" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer" unique_id=1363429570]
+z_index = 1
+custom_minimum_size = Vector2(35, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_vi8im")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rdjtt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_udwik")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ebypd")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_r5crn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ufmmr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qfrls")
 
 [node name="Label4" type="Label" parent="MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer" unique_id=1464765755]
 layout_mode = 2

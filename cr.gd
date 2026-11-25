@@ -23,18 +23,22 @@ extends Control
 @onready var injectorL2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton2")
 @onready var injectorL3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton3")
 @onready var injectorL4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/InjButton4")
-@onready var injectorL1Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button")
-@onready var injectorL2Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button2")
-@onready var injectorL3Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button3")
-@onready var injectorL4Switch: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/Button4")
+@onready var injectorL1Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect")
+@onready var injectorL2Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect2")
+@onready var injectorL3Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect3")
+@onready var injectorL4Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect4")
 @onready var catalyzer1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton")
 @onready var catalyzer2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton2")
 @onready var catalyzer3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton3")
 @onready var catalyzer4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect2/MarginContainer/VBoxContainer/HBoxContainer2/CatButton4")
-@onready var coolant1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton")
-@onready var coolant2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton2")
-@onready var coolant3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton3")
-@onready var coolant4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer/CoolantButton4")
+@onready var coolant1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/CoolantButton")
+@onready var coolant2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/CoolantButton2")
+@onready var coolant3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/CoolantButton3")
+@onready var coolant4Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer/CoolantButton4")
+@onready var coolant1Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect")
+@onready var coolant2Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect2")
+@onready var coolant3Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect3")
+@onready var coolant4Switch: ColorRect = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/ColorRect/HBoxContainer3/ColorRect4")
 @onready var relief1Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton")
 @onready var relief2Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton2")
 @onready var relief3Button: Button = get_node("MarginContainer3/HBoxContainer/ColorRect3/MarginContainer/VBoxContainer/HBoxContainer2/RVButton3")
@@ -86,8 +90,75 @@ var reactorScrammed: bool = false
 var reactorMelting: bool = false
 var reactorDestroyVariant: bool = false
 var reactorStalled: bool = false
+var stallCountdown = 0
+var stallCountdownStarted: bool = false
+var stallTimePassed: float = 0.0
 
 func _process(delta: float) -> void:
+	if injectorL1Button.disabled:
+		injectorL1Switch.color = Color.from_rgba8(255, 0, 0, 255)
+	elif injectorL1Button.is_hovered():
+		injectorL1Switch.color = Color.from_rgba8(255, 0, 0, 100)
+		print("hovertoe")
+	elif not injectorL1Button.disabled:
+		injectorL1Switch.color = Color.from_rgba8(255, 0, 0, 0)
+		
+	if injectorL2Button.disabled:
+		injectorL2Switch.color = Color.from_rgba8(255, 0, 0, 255)
+	elif injectorL2Button.is_hovered():
+		injectorL2Switch.color = Color.from_rgba8(255, 0, 0, 100)
+		print("hovertoe")
+	elif not injectorL2Button.disabled:
+		injectorL2Switch.color = Color.from_rgba8(255, 0, 0, 0)
+	
+	if injectorL3Button.disabled:
+		injectorL3Switch.color = Color.from_rgba8(255, 0, 0, 255)
+	elif injectorL3Button.is_hovered():
+		injectorL3Switch.color = Color.from_rgba8(255, 0, 0, 100)
+		print("hovertoe")
+	elif not injectorL3Button.disabled:
+		injectorL3Switch.color = Color.from_rgba8(255, 0, 0, 0)
+	
+	if injectorL4Button.disabled:
+		injectorL4Switch.color = Color.from_rgba8(255, 0, 0, 255)
+	elif injectorL4Button.is_hovered():
+		injectorL4Switch.color = Color.from_rgba8(255, 0, 0, 100)
+		print("hovertoe")
+	elif not injectorL4Button.disabled:
+		injectorL4Switch.color = Color.from_rgba8(255, 0, 0, 0)
+	
+	if coolant1Button.disabled:
+		coolant1Switch.color = Color.from_rgba8(0, 0, 255, 255)
+	elif coolant1Button.is_hovered():
+		coolant1Switch.color = Color.from_rgba8(0, 0, 255, 100)
+		print("hovertoe")
+	elif not coolant1Button.disabled:
+		coolant1Switch.color = Color.from_rgba8(0, 0, 255, 0)
+	
+	if coolant2Button.disabled:
+		coolant2Switch.color = Color.from_rgba8(0, 0, 255, 255)
+	elif coolant2Button.is_hovered():
+		coolant2Switch.color = Color.from_rgba8(0, 0, 255, 100)
+		print("hovertoe")
+	elif not coolant2Button.disabled:
+		coolant2Switch.color = Color.from_rgba8(0, 0, 255, 0)
+	
+	if coolant3Button.disabled:
+		coolant3Switch.color = Color.from_rgba8(0, 0, 255, 255)
+	elif coolant3Button.is_hovered():
+		coolant3Switch.color = Color.from_rgba8(0, 0, 255, 100)
+		print("hovertoe")
+	elif not coolant3Button.disabled:
+		coolant3Switch.color = Color.from_rgba8(0, 0, 255, 0)
+	
+	if coolant4Button.disabled:
+		coolant4Switch.color = Color.from_rgba8(0, 0, 255, 255)
+	elif coolant4Button.is_hovered():
+		coolant4Switch.color = Color.from_rgba8(0, 0, 255, 100)
+		print("hovertoe")
+	elif not coolant4Button.disabled:
+		coolant4Switch.color = Color.from_rgba8(0, 0, 255, 0)
+	
 	if reactorOnline and not reactorMelting and not reactorStalled:
 		reactorTempText.text = "%d°Cr" % reactorTemp
 		reactorPresText.text = "%dPU" % reactorPres
@@ -138,6 +209,8 @@ func _process(delta: float) -> void:
 			tempStatus = 0
 		elif reactorTemp < 100 and reactorTemp > 0:
 			tempStatus = 1
+			stallCountdownStarted = false
+			stallCountdown = 0
 		elif reactorTemp > 100 and reactorTemp < 500:
 			tempStatus = 2
 		elif reactorTemp > 500 and reactorTemp < 750:
@@ -152,7 +225,13 @@ func _process(delta: float) -> void:
 		if tempStatus != lastTempStatus:
 			lastTempStatus = tempStatus
 			_applyTempStatus()
-			
+	
+	if stallCountdownStarted:
+		stallTimePassed += delta
+		if stallTimePassed >= 1.0:
+			stallTimePassed -= 1.0
+			stallCountdown += 1
+		
 func _applyTempStatus() -> void:
 	if tempStatus == 0:
 		reactorTempStatText.text = "STALL"
@@ -230,12 +309,6 @@ func _ready() -> void:
 		buttonPressSound3.play()
 		_scramcr()
 		)
-		
-	if injectorL1Button.is_hovered():
-		injectorL1Switch.DRAW_HOVER
-		
-	if injectorL2Button.is_hovered():
-		injectorL2Switch.DRAW_HOVER
 	
 	injectorL1Button.pressed.connect(func():
 		buttonPressSound2.play()
@@ -450,6 +523,7 @@ func _meltcr() -> void:
 		await get_tree().create_timer(16.5).timeout
 		if not reactorScrammed and reactorMelting:
 			if randi_range(0, 1) == 0:
+				_warning("!!!  ATTENTION  !!!", "CORE CR SCRAM SUCCESSFUL")
 				_scramcr()
 				buttonPressSound3.play()
 			else:
@@ -497,9 +571,10 @@ func _stallcr() -> void:
 		await get_tree().create_timer(3.25).timeout
 		subtitleContainer.visible = false
 		_warning("!!!  ATTENTION  !!!", "CORE CR STALL IMMINENT\nREHEAT CORE CR NOW")
+		stallCountdownStarted = true
 		await get_tree().create_timer(21.15).timeout
-		if reactorTemp < 0:
-			reactorTempText.text = "%d+°C" % reactorTemp
+		if reactorTemp < 0 and stallCountdown == 21:
+			reactorTempText.text = "%d+°Cr" % reactorTemp
 			reactorStalled = true
 			reactorImage.visible = false
 			laserImage.visible = false
@@ -546,7 +621,9 @@ func _scramcr() -> void:
 		reactorImage.visible = false
 		laserImage.visible = false
 		controlCover.visible = true
-		injectorL1Button.disabled = false
+		stallCountdownStarted = false
+		stallCountdown = 0
+		injectorL1Button.disabled = true
 		injectorL2Button.disabled = false
 		injectorL3Button.disabled = false
 		injectorL4Button.disabled = false
@@ -556,7 +633,7 @@ func _scramcr() -> void:
 		catalyzer3Button.button_pressed = false
 		catalyzer4Button.button_pressed = false
 		catalyzersOn = 0
-		coolant1Button.disabled = false
+		coolant1Button.disabled = true
 		coolant2Button.disabled = false
 		coolant3Button.disabled = false
 		coolant4Button.disabled = false
