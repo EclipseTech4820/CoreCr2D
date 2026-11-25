@@ -616,6 +616,7 @@ func _scramcr() -> void:
 		explodeColor.visible = false
 		soundExplode.stop()
 		reactorMelting = false
+		reactorStalled = false
 		scramButton.disabled = true
 		reactorOnline = false
 		reactorImage.visible = false
