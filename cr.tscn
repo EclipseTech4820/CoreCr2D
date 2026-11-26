@@ -25,6 +25,8 @@
 [ext_resource type="AudioStream" uid="uid://c3city1fjuvjb" path="res://music/its cold in this cr.mp3" id="21_f11kp"]
 [ext_resource type="AudioStream" uid="uid://bqxw3ciw6b65y" path="res://music/efe cr extended.mp3" id="22_gaj70"]
 [ext_resource type="AudioStream" uid="uid://wvhnks0sq4lo" path="res://alarm3.ogg" id="22_udwik"]
+[ext_resource type="AudioStream" uid="uid://dpsp2fiwsu55v" path="res://alarm9.ogg" id="23_rdjtt"]
+[ext_resource type="AudioStream" uid="uid://by872talyysho" path="res://alarm8.ogg" id="24_ebypd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nswqg"]
 font = ExtResource("1_mvdf5")
@@ -1599,6 +1601,16 @@ parameters/looping = true
 
 [node name="AlarmMeltdown2" type="AudioStreamPlayer" parent="." unique_id=1085569721]
 stream = ExtResource("22_udwik")
+parameters/looping = true
+
+[node name="AlarmPressure" type="AudioStreamPlayer" parent="." unique_id=836404282]
+stream = ExtResource("23_rdjtt")
+volume_db = -7.5
+parameters/looping = true
+
+[node name="AlarmPressure2" type="AudioStreamPlayer" parent="." unique_id=1149520566]
+stream = ExtResource("24_ebypd")
+volume_db = -10.0
 parameters/looping = true
 
 [node name="Meltdown" type="AudioStreamPlayer" parent="." unique_id=1375395234]

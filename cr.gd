@@ -58,6 +58,8 @@ extends Control
 @onready var alarmCritical: AudioStreamPlayer = get_node("AlarmCritical")
 @onready var alarmMeltdown: AudioStreamPlayer = get_node("AlarmMeltdown")
 @onready var alarmMeltdown2: AudioStreamPlayer = get_node("AlarmMeltdown2")
+@onready var alarmPressure: AudioStreamPlayer = get_node("AlarmPressure")
+@onready var alarmPressure2: AudioStreamPlayer = get_node("AlarmPressure2")
 @onready var musicStall: AudioStreamPlayer = get_node("Stall")
 @onready var musicMeltdown: AudioStreamPlayer = get_node("Meltdown")
 @onready var musicEFE: AudioStreamPlayer = get_node("EFE")
@@ -100,7 +102,7 @@ var haltReactorTemp: bool = false
 # Pressure Variables
 var reactorPres = 10
 var presStatus = 2
-var lastPrespStatus = -1
+var lastPresStatus = -1
 var haltReactorPres: bool = false
 
 func _process(delta: float) -> void:
@@ -390,39 +392,36 @@ func _process_pres(delta: float) -> void:
 				reactorPres -= 2.4
 					
 			# Pressure Statuses
-			if reactorTemp < 0:
-				tempStatus = 0
-			elif reactorTemp < 100 and reactorTemp > 0:
-				tempStatus = 1
-			elif reactorTemp > 100 and reactorTemp < 500:
-				tempStatus = 2
-			elif reactorTemp > 500 and reactorTemp < 750:
-				tempStatus = 3
-			elif reactorTemp > 750 and reactorTemp < 1000:
-				tempStatus = 4
-			elif reactorTemp > 1000 and reactorTemp < 1400:
-				tempStatus = 5
-			elif reactorTemp > 1400:
-				tempStatus = 6
+			if reactorPres < 2:
+				presStatus = 0
+			elif reactorPres > 2 and reactorTemp < 5:
+				presStatus = 1
+			elif reactorPres > 5 and reactorTemp < 10:
+				presStatus = 2
+			elif reactorPres > 10 and reactorTemp < 15:
+				presStatus = 3
+			elif reactorPres > 15 and reactorTemp < 20:
+				presStatus = 4
+			elif reactorPres > 20 and reactorTemp < 25:
+				presStatus = 5
+			elif reactorPres > 25:
+				presStatus = 6
 			
-			if tempStatus != lastTempStatus:
-				lastTempStatus = tempStatus
-				_applyTempStatus()
+			if presStatus != lastPresStatus:
+				lastPresStatus = presStatus
+				_applyPresStatus()
 
 func _applyPresStatus() -> void:
-	if tempStatus == 0:
+	if presStatus == 0:
 		
 		# Status Screen
-		reactorTempStatText.text = "STALL"
+		reactorTempStatText.text = "Crit. Low"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 0, 255)
 		
 		# Alarms
-		alarmStall.play()
-		alarmCold.play()
-		alarmOverheat.stop()
-		alarmCritical.stop()
-		alarmMeltdown.stop()
+		alarmPressure.play()
+		alarmPressure2.play()
 		
 	elif tempStatus == 1:
 		
