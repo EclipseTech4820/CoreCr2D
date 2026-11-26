@@ -74,8 +74,7 @@ extends Control
 @onready var screenFault: ColorRect = get_node("MarginContainer2/VBoxContainer/FaultScreen")
 @onready var screenIdk: ColorRect = get_node("MarginContainer2/VBoxContainer/StatScreen")
 @onready var fireParticles: CPUParticles2D = get_node("CPUParticles2D")
-var reactorTemp = 500
-var reactorPres = 10
+# random variables
 var reactorStab = 100
 var reactorEnergy = 0
 var reactorOnline: bool = false
@@ -84,8 +83,6 @@ var injectionLvl = 1
 var catalyzersOn = 0
 var coolantLvl = 0
 var reliefValvesOn = 0
-var tempStatus = 2
-var lastTempStatus = -1
 var reactorScrammed: bool = false
 var reactorMelting: bool = false
 var reactorDestroyVariant: bool = false
@@ -94,7 +91,25 @@ var stallCountdown = 0
 var stallCountdownStarted: bool = false
 var stallTimePassed: float = 0.0
 
+# Temperature Variables
+var reactorTemp = 500
+var tempStatus = 2
+var lastTempStatus = -1
+var haltReactorTemp: bool = false
+
+# Pressure Variables
+var reactorPres = 10
+var presStatus = 2
+var lastPrespStatus = -1
+var haltReactorPres: bool = false
+
 func _process(delta: float) -> void:
+	_process_temp(delta)
+	_process_pres(delta)
+	_process_stab(delta)
+	_process_energy(delta)
+	
+	# God awful lever hovering code
 	if injectorL1Button.disabled:
 		injectorL1Switch.color = Color.from_rgba8(255, 0, 0, 255)
 	elif injectorL1Button.is_hovered():
@@ -158,16 +173,25 @@ func _process(delta: float) -> void:
 		print("hovertoe")
 	elif not coolant4Button.disabled:
 		coolant4Switch.color = Color.from_rgba8(0, 0, 255, 0)
+
+# ################################################
+# TEMP/PRES/STAB/ENERGY HANDLERS
+# ################################################
+
+# ----[ Temperature Handler ]----
+
+func _process_temp(delta: float) -> void:
+	if reactorOnline:
+		haltReactorTemp = false
 	
-	if reactorOnline and not reactorMelting and not reactorStalled:
+	if not haltReactorTemp:
 		reactorTempText.text = "%d°Cr" % reactorTemp
-		reactorPresText.text = "%dPU" % reactorPres
-		reactorStabText.text = "%d%%" % reactorStab
-		reactorEnergyText.text = "%dMWh" % reactorEnergy
 		
 		timePassed += delta
 		if timePassed >= 1.0:
 			timePassed -= 1.0
+			
+			# Button Controls
 			if injectionLvl == 1:
 				reactorTemp += 3
 			elif injectionLvl == 2:
@@ -176,7 +200,7 @@ func _process(delta: float) -> void:
 				reactorTemp += 9
 			elif injectionLvl == 4:
 				reactorTemp += 12
-			
+				
 			if catalyzersOn == 1:
 				reactorTemp += 3
 			elif catalyzersOn == 2:
@@ -185,7 +209,7 @@ func _process(delta: float) -> void:
 				reactorTemp += 9
 			elif catalyzersOn == 4:
 				reactorTemp += 12
-			
+				
 			if coolantLvl == 0:
 				reactorTemp -= 0
 			elif coolantLvl == 1:
@@ -194,7 +218,7 @@ func _process(delta: float) -> void:
 				reactorTemp -= 4
 			elif coolantLvl == 3:
 				reactorTemp -= 8
-			
+				
 			if reliefValvesOn == 1:
 				reactorTemp -= 1
 			elif reliefValvesOn == 2:
@@ -203,102 +227,297 @@ func _process(delta: float) -> void:
 				reactorTemp -= 3
 			elif reliefValvesOn == 4:
 				reactorTemp -= 4
-				
-		
-		if reactorTemp < 0:
-			tempStatus = 0
-		elif reactorTemp < 100 and reactorTemp > 0:
-			tempStatus = 1
-			stallCountdownStarted = false
-			stallCountdown = 0
-		elif reactorTemp > 100 and reactorTemp < 500:
-			tempStatus = 2
-		elif reactorTemp > 500 and reactorTemp < 750:
-			tempStatus = 3
-		elif reactorTemp > 750 and reactorTemp < 1000:
-			tempStatus = 4
-		elif reactorTemp > 1000 and reactorTemp < 1400:
-			tempStatus = 5
-		elif reactorTemp > 1400:
-			tempStatus = 6
-		
-		if tempStatus != lastTempStatus:
-			lastTempStatus = tempStatus
-			_applyTempStatus()
-	
-	if stallCountdownStarted:
-		stallTimePassed += delta
-		if stallTimePassed >= 1.0:
-			stallTimePassed -= 1.0
-			stallCountdown += 1
-		
+					
+			# Temperature Statuses
+			if reactorTemp < 0:
+				tempStatus = 0
+			elif reactorTemp < 100 and reactorTemp > 0:
+				tempStatus = 1
+			elif reactorTemp > 100 and reactorTemp < 500:
+				tempStatus = 2
+			elif reactorTemp > 500 and reactorTemp < 750:
+				tempStatus = 3
+			elif reactorTemp > 750 and reactorTemp < 1000:
+				tempStatus = 4
+			elif reactorTemp > 1000 and reactorTemp < 1400:
+				tempStatus = 5
+			elif reactorTemp > 1400:
+				tempStatus = 6
+			
+			if tempStatus != lastTempStatus:
+				lastTempStatus = tempStatus
+				_applyTempStatus()
+
 func _applyTempStatus() -> void:
 	if tempStatus == 0:
+		
+		# Status Screen
 		reactorTempStatText.text = "STALL"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 0, 255)
+		
+		# Alarms
 		alarmStall.play()
 		alarmCold.play()
 		alarmOverheat.stop()
 		alarmCritical.stop()
 		alarmMeltdown.stop()
-		_stallcr()
+		
 	elif tempStatus == 1:
+		
+		# Status Screen
 		reactorTempStatText.text = "Cold"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 255)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.play()
 		alarmOverheat.stop()
 		alarmCritical.stop()
 		alarmMeltdown.stop()
 		musicStall.stop()
+		
 	elif tempStatus == 2:
+		
+		# Status Screen
 		reactorTempStatText.text = "Stable"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 0)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.stop()
 		alarmOverheat.stop()
 		alarmCritical.stop()
 		alarmMeltdown.stop()
+		
 	elif tempStatus == 3:
+		
+		# Status Screen
 		reactorTempStatText.text = "Acceptable"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(150, 255, 0)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.stop()
 		alarmOverheat.stop()
 		alarmCritical.stop()
 		alarmMeltdown.stop()
+		
 	elif tempStatus == 4:
+		
+		# Status Screen
 		reactorTempStatText.text = "Overheat"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 255, 0)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.stop()
 		alarmOverheat.play()
 		alarmCritical.stop()
 		alarmMeltdown.stop()
+		
 	elif tempStatus == 5:
+		
+		# Status Screen
 		reactorTempStatText.text = "Critical"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 150, 0)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.stop()
 		alarmOverheat.play()
 		alarmCritical.play()
 		alarmMeltdown.stop()
+		
 	elif tempStatus == 6:
+		
+		# Status Screen
 		reactorTempStatText.text = "MELTDOWN"
 		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
 		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 0, 0)
+		
+		# Alarms
 		alarmStall.stop()
 		alarmCold.stop()
 		alarmOverheat.play()
 		alarmCritical.play()
 		alarmMeltdown.play()
-		_meltcr()
+
+# ----[ Pressure Handler ]----
+
+func _process_pres(delta: float) -> void:
+	if reactorOnline:
+		haltReactorPres = false
+	
+	if not haltReactorPres:
+		reactorPresText.text = "%dPU" % reactorPres
+		
+		timePassed += delta
+		if timePassed >= 1.0:
+			timePassed -= 1.0
+			
+			# Button Controls
+			if injectionLvl == 1:
+				reactorPres += .3
+			elif injectionLvl == 2:
+				reactorPres += .6
+			elif injectionLvl == 3:
+				reactorPres += .9
+			elif injectionLvl == 4:
+				reactorPres += 1.2
+				
+			if catalyzersOn == 1:
+				reactorPres += .1
+			elif catalyzersOn == 2:
+				reactorPres += .2
+			elif catalyzersOn == 3:
+				reactorPres += .3
+			elif catalyzersOn == 4:
+				reactorPres += .4
+				
+			if reliefValvesOn == 1:
+				reactorPres -= .4
+			elif reliefValvesOn == 2:
+				reactorPres -= .8
+			elif reliefValvesOn == 3:
+				reactorPres -= 1.2
+			elif reliefValvesOn == 4:
+				reactorPres -= 2.4
+					
+			# Pressure Statuses
+			if reactorTemp < 0:
+				tempStatus = 0
+			elif reactorTemp < 100 and reactorTemp > 0:
+				tempStatus = 1
+			elif reactorTemp > 100 and reactorTemp < 500:
+				tempStatus = 2
+			elif reactorTemp > 500 and reactorTemp < 750:
+				tempStatus = 3
+			elif reactorTemp > 750 and reactorTemp < 1000:
+				tempStatus = 4
+			elif reactorTemp > 1000 and reactorTemp < 1400:
+				tempStatus = 5
+			elif reactorTemp > 1400:
+				tempStatus = 6
+			
+			if tempStatus != lastTempStatus:
+				lastTempStatus = tempStatus
+				_applyTempStatus()
+
+func _applyPresStatus() -> void:
+	if tempStatus == 0:
+		
+		# Status Screen
+		reactorTempStatText.text = "STALL"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 0, 255)
+		
+		# Alarms
+		alarmStall.play()
+		alarmCold.play()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		
+	elif tempStatus == 1:
+		
+		# Status Screen
+		reactorTempStatText.text = "Cold"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 255)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.play()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		musicStall.stop()
+		
+	elif tempStatus == 2:
+		
+		# Status Screen
+		reactorTempStatText.text = "Stable"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(0, 255, 0)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		
+	elif tempStatus == 3:
+		
+		# Status Screen
+		reactorTempStatText.text = "Acceptable"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(150, 255, 0)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.stop()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		
+	elif tempStatus == 4:
+		
+		# Status Screen
+		reactorTempStatText.text = "Overheat"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 255, 0)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.stop()
+		alarmMeltdown.stop()
+		
+	elif tempStatus == 5:
+		
+		# Status Screen
+		reactorTempStatText.text = "Critical"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 150, 0)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.play()
+		alarmMeltdown.stop()
+		
+	elif tempStatus == 6:
+		
+		# Status Screen
+		reactorTempStatText.text = "MELTDOWN"
+		reactorTempStatText.label_settings = reactorTempStatText.label_settings.duplicate()
+		reactorTempStatText.label_settings.font_color = Color.from_rgba8(255, 0, 0)
+		
+		# Alarms
+		alarmStall.stop()
+		alarmCold.stop()
+		alarmOverheat.play()
+		alarmCritical.play()
+		alarmMeltdown.play()
+
+# ----[ Stability Handler ]----
+
+func _process_stab(delta: float) -> void:
+	pass
+
+# ----[ Energy Handler ]----
+
+func _process_energy(delta: float) -> void:
+	pass
 
 
 	
