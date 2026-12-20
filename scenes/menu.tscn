@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://c4wadx3tm0jxj"]
+
+[ext_resource type="Script" uid="uid://cfa1i0eyafm7b" path="res://scenes/menu.gd" id="1_mhnvy"]
+[ext_resource type="VideoStream" uid="uid://bgirtniv6dh80" path="res://assets/videos/ccrintro.ogv" id="1_yqeox"]
+[ext_resource type="FontFile" uid="uid://ykvfxpojh6xs" path="res://assets/fonts/Zekton-Regular.otf" id="3_con2f"]
+[ext_resource type="AudioStream" uid="uid://vxnmw26akkwc" path="res://assets/audio/music/menu.ogg" id="5_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://b2fm8bhkg3fhd" path="res://assets/images/noFilter.png" id="5_g3eks"]
+[ext_resource type="FontFile" uid="uid://cetth0r4eo4qi" path="res://assets/fonts/COMICBD.TTF" id="6_v86rl"]
+
+[sub_resource type="Theme" id="Theme_mhnvy"]
+default_font = ExtResource("3_con2f")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n08jx"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2etc5"]
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blo85"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ytvr"]
+font = ExtResource("3_con2f")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bee8"]
+font = ExtResource("6_v86rl")
+font_size = 64
+
+[node name="Menu" type="Control" unique_id=1774389810]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mhnvy")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=794076748]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_yqeox")
+expand = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2057628731]
+z_index = 50
+custom_minimum_size = Vector2(300, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 25.0
+offset_right = 150.0
+offset_bottom = 625.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1275032700]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 10
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=209755334]
+z_index = 1000
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = SubResource("Theme_mhnvy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_n08jx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2etc5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_blo85")
+text = "Start cr"
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=401345737]
+z_index = 1000
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = SubResource("Theme_mhnvy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_n08jx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2etc5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_blo85")
+text = "Credits cr"
+
+[node name="Button3" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1096327901]
+z_index = 1000
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = SubResource("Theme_mhnvy")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_n08jx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2etc5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_blo85")
+text = "Settings cr"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1845070854]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1202285281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LOADING"
+label_settings = SubResource("LabelSettings_4ytvr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=847249104]
+stream = ExtResource("5_4ytvr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=470094221]
+visible = false
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_g3eks")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="TextureRect" unique_id=1519978401]
+position = Vector2(800, -25)
+scale = Vector2(800, 10)
+amount = 1000
+lifetime = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 1)
+direction = Vector2(-10, 1000)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 30.0
+angular_velocity_min = 100.0
+angular_velocity_max = 100.0
+scale_amount_max = 5.0
+color = Color(1, 1, 1, 0.19607843)
+
+[node name="Label" type="Label" parent="." unique_id=1825753424]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -189.0
+offset_top = -100.0
+offset_right = 189.0
+offset_bottom = -10.0
+grow_horizontal = 2
+size_flags_vertical = 0
+text = "core cr 2"
+label_settings = SubResource("LabelSettings_1bee8")
+horizontal_alignment = 1

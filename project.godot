@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Core cr 2D"
-run/main_scene="uid://dbkcm50ipicru"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="uid://c4wadx3tm0jxj"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="uid://ddlnaa8pxeglh"
 
 [display]
