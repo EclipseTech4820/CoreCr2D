@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://j1bhxk20h3g" path="res://scenes/cr.gd" id="1_k60y6"]
 [ext_resource type="FontFile" uid="uid://ykvfxpojh6xs" path="res://assets/fonts/Zekton-Regular.otf" id="2_tlakt"]
 [ext_resource type="Texture2D" uid="uid://bfglu7f3umkwg" path="res://assets/images/reactor core cr.png" id="3_k60y6"]
+[ext_resource type="VideoStream" uid="uid://cemjjbm50mhvx" path="res://assets/videos/startup cr 2.ogv" id="3_pamrl"]
 [ext_resource type="Texture2D" uid="uid://bipnhscgiuqe4" path="res://assets/images/laser core cr.png" id="4_tlakt"]
 [ext_resource type="AudioStream" uid="uid://d2kequsak14dr" path="res://assets/audio/buttonpress.ogg" id="5_k60y6"]
 [ext_resource type="AudioStream" uid="uid://by2sf84tvhder" path="res://assets/audio/beep.ogg" id="6_tlakt"]
@@ -31,9 +32,6 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_nswqg"]
 font = ExtResource("2_tlakt")
-
-[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_nswqg"]
-file = "res://startup cr 2.ogv"
 
 [sub_resource type="LabelSettings" id="LabelSettings_57qmd"]
 font = ExtResource("2_tlakt")
@@ -559,7 +557,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-stream = SubResource("VideoStreamTheora_nswqg")
+stream = ExtResource("3_pamrl")
 expand = true
 
 [node name="Reactor" type="TextureRect" parent="." unique_id=2080935276]
